@@ -1,0 +1,65 @@
+<div class="main-container">
+  
+  <header class="app-header">
+    <h1>Gestión de Tareas</h1>
+    <p>Proyecto Angular + Cloud Firestore</p>
+  </header>
+
+  <section class="form-section">
+    <div class="card">
+      <h2>{{ editando ? 'Modificar Actividad' : 'Registrar Nueva Actividad' }}</h2>
+      
+      <div class="form-group">
+        <label for="titulo">Título de la Tarea:</label>
+        <input 
+          id="titulo"
+          type="text" 
+          [(ngModel)]="nuevaTarea.titulo" 
+          placeholder="Ej. Terminar reporte de residencia"
+          autocomplete="off"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="descripcion">Descripción detallada:</label>
+        <textarea 
+          id="descripcion"
+          [(ngModel)]="nuevaTarea.descripcion" 
+          placeholder="Escribe los detalles de la actividad aquí..."
+          rows="3"
+        ></textarea>
+      </div>
+
+      <button (click)="guardar()" [class.btn-update]="editando" class="btn-block">
+        {{ editando ? '💾 Actualizar Registro' : '➕ Agregar a la Lista' }}
+      </button>
+      
+      <button *ngIf="editando" (click)="editando = false; nuevaTarea = { titulo: '', descripcion: '' }" class="btn-cancel btn-block">
+        Cancelar Edición
+      </button>
+    </div>
+  </section>
+
+  <section class="list-section">
+    <h2>Tareas Guardadas en Tiempo Real</h2>
+    
+    <div *ngIf="listaTareas.length === 0" class="no-data">
+      <p>No hay tareas registradas. ¡Agrega la primera arriba!</p>
+    </div>
+
+    <div class="task-grid">
+      <div class="task-card" *ngFor="let tarea of listaTareas">
+        <div class="task-content">
+          <h3>{{ tarea.titulo }}</h3>
+          <p>{{ tarea.descripcion }}</p>
+        </div>
+        
+        <div class="task-actions">
+          <button class="btn-action btn-edit" (click)="editar(tarea)">✏️ Editar</button>
+          <button class="btn-action btn-delete" (click)="eliminar(tarea.id)">🗑️ Eliminar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>

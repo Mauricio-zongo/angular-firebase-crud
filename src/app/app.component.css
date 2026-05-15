@@ -1,0 +1,179 @@
+/* Configuración básica y tipografía */
+:host {
+  display: block;
+  background-color: #f4f7f6;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #2c3e50;
+  padding: 20px;
+}
+
+/* Contenedor principal alineado al centro */
+.main-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Diseño del Encabezado */
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  margin-bottom: 5px;
+  color: #1a252f;
+}
+
+header p {
+  color: #7f8c8d;
+  font-size: 1.1rem;
+}
+
+/* Tarjeta del Formulario (Contenedor Blanco) */
+.form-card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  margin-bottom: 40px;
+}
+
+.form-card h2 {
+  font-size: 1.4rem;
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #2c3e50;
+  border-bottom: 2px solid #ecf0f1;
+  padding-bottom: 10px;
+}
+
+/* Contenedor del Formulario usando Flexbox vertical */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Estilos de los inputs y áreas de texto */
+input[type="text"], textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dcdde1;
+  border-radius: 8px;
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus, textarea :focus {
+  border-color: #3498db;
+  outline: none;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Botón Principal (Por defecto: Agregar) */
+button {
+  padding: 14px;
+  background-color: #2c3e50;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #1a252f;
+}
+
+/* Clase dinámica cuando cambia a modo edición */
+.btn-edit {
+  background-color: #27ae60 !important;
+}
+
+.btn-edit:hover {
+  background-color: #219152 !important;
+}
+
+/* --- DISEÑO RESPONSIVO (GRID) PARA LAS TARJETAS --- */
+
+/* Contenedor de la lista */
+.list-container {
+  margin-top: 20px;
+}
+
+/* Grid automático que se adapta al ancho de pantalla */
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* Diseño de cada tarjeta de tarea */
+.task-card {
+  background: #ffffff;
+  padding: 20px;
+  border-left: 5px solid #2c3e50;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Empuja los botones hacia abajo */
+  transition: transform 0.2s ease;
+}
+
+.task-card:hover {
+  transform: translateY(-3px);
+}
+
+.task-content h3 {
+  margin: 0 0 10px 0;
+  font-size: 1.25rem;
+  color: #2c3e50;
+}
+
+.task-content p {
+  margin: 0;
+  color: #7f8c8d;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+/* Contenedor de botones usando Flexbox horizontal */
+.task-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* Botones específicos de la tarjeta */
+.task-actions button {
+  flex: 1; /* Hace que ambos botones midan lo mismo */
+  padding: 10px;
+  font-size: 0.9rem;
+}
+
+.task-actions .edit-btn {
+  background-color: #f39c12;
+}
+
+.task-actions .edit-btn:hover {
+  background-color: #d6810b;
+}
+
+.task-actions .delete-btn {
+  background-color: #e74c3c;
+}
+
+.task-actions .delete-btn:hover {
+  background-color: #c0392b;
+}
